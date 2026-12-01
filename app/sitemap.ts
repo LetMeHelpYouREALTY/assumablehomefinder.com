@@ -21,7 +21,6 @@ export default async function sitemap() {
     '/blog',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
     changeFrequency: (route === '' ? 'daily' : 'weekly') as 'daily' | 'weekly' | 'monthly' | 'yearly',
     priority: route === '' ? 1 : 0.8,
   }))
@@ -31,7 +30,7 @@ export default async function sitemap() {
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.metadata.publishedAt
       ? new Date(post.metadata.publishedAt).toISOString().split('T')[0]
-      : new Date().toISOString().split('T')[0],
+      : undefined,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }))
