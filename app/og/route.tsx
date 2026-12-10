@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { SITE_CONFIG } from '@/lib/constants'
 
-export const runtime = 'edge'
 
 export function GET(request: Request) {
   const url = new URL(request.url)
